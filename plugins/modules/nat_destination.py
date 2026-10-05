@@ -43,6 +43,7 @@ def run_module():
         'description': RULE_MOD_ARGS['description'],
         'tag': RULE_MOD_ARGS['tag'],
         'tagged': RULE_MOD_ARGS['tagged'],
+        'categories': RULE_MOD_ARGS['categories'],
     }
 
     module_args = dict(

@@ -23,7 +23,7 @@ class DNat(BaseModule):
         'source_invert', 'source_net', 'source_port',
         'destination_invert', 'destination_net', 'destination_port',
         'target', 'local_port', 'pool_opts', 'log', 'description', 'tag', 'tagged',
-        'nat_reflection', 'associated_rule',
+        'nat_reflection', 'associated_rule', 'categories',
     ]
     FIELDS_ALL = ['enabled']
     FIELDS_ALL.extend(FIELDS_CHANGE)
@@ -43,10 +43,13 @@ class DNat(BaseModule):
         'description': 'descr',
         'nat_reflection': 'natreflection',
         'associated_rule': 'pass',
+        # The d_nat model keys its category field by category *name* (not by
+        # UUID like filter/snat rules) - so names are passed through as-is.
+        'categories': 'category',
     }
     FIELDS_TYPING = {
         'bool': ['enabled', 'log', 'no_port_forward', 'source_invert', 'destination_invert'],
-        'list': ['interface'],
+        'list': ['interface', 'categories'],
         'select': ['ip_protocol', 'protocol', 'pool_opts', 'nat_reflection', 'associated_rule'],
         'int': ['sequence'],
     }
