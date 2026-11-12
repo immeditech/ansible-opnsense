@@ -31,7 +31,7 @@ class Rule(BaseModule):
         'ip_protocol', 'protocol', 'source_invert', 'source_net', 'source_port',
         'destination_invert', 'destination_net', 'destination_port', 'log',
         'tag', 'tagged', 'description', 'gateway', 'replyto', 'disable_replyto',
-        'allow_opts', 'state_type', 'state_policy', 'state_timeout',
+        'allow_opts', 'no_pfsync', 'state_type', 'state_policy', 'state_timeout',
         'max_states', 'max_src_nodes', 'max_src_states', 'max_src_conn', 'max_src_conn_rate',
         'max_src_conn_rates', 'overload', 'adaptive_start', 'adaptive_end', 'prio', 'set_prio', 'set_prio_low',
         'tcp_flags', 'tcp_flags_clear', 'schedule', 'tos', 'icmp_type', 'icmpv6_type',
@@ -46,6 +46,7 @@ class Rule(BaseModule):
         'destination_invert': 'destination_not',
         'disable_replyto': 'disablereplyto',
         'allow_opts': 'allowopts',
+        'no_pfsync': 'nopfsync',
         'state_type': 'statetype',
         'state_policy': 'state-policy',
         'state_timeout': 'statetimeout',
@@ -69,7 +70,7 @@ class Rule(BaseModule):
     FIELDS_TYPING = {
         'bool': [
             'enabled', 'log', 'quick', 'interface_invert', 'source_invert', 'destination_invert', 'disable_replyto',
-            'allow_opts',
+            'allow_opts', 'no_pfsync',
         ],
         'select': [
             'action', 'direction', 'ip_protocol', 'protocol', 'gateway', 'replyto', 'state_type', 'state_policy',

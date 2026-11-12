@@ -20,6 +20,7 @@ RULE_DEFAULTS = {
     'disable_replyto': False,
     'log': True,
     'allow_opts': False,
+    'no_pfsync': False,
     'state_type': 'keep',
     'state_policy': '',
     'state_timeout': None,
@@ -168,6 +169,10 @@ RULE_MOD_ARGS = dict(
     allow_opts=dict(
         type='bool', required=False, default=RULE_DEFAULTS['allow_opts'], aliases=RULE_MOD_ARG_ALIASES['allow_opts'],
         description='Allows packets with IP options to pass'
+    ),
+    no_pfsync=dict(
+        type='bool', required=False, default=RULE_DEFAULTS['no_pfsync'],
+        description='Prevent states created by this rule from being synced via pfsync'
     ),
     state_type=dict(
         type='str', required=False, default=RULE_DEFAULTS['state_type'],

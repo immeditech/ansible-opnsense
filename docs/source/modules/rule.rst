@@ -97,6 +97,7 @@ Definition
     "disable_replyto","boolean","false","false","\-","Explicit disable reply-to for this rule"
     "log","boolean","false","true","l","If rule matches should be shown in the firewall logs"
     "allow_opts","boolean","false","false","opts","Allows packets with IP options to pass"
+    "no_pfsync","boolean","false","false","\-","Prevent states created by this rule from being synced via pfsync (CARP/HA setups)"
     "state_type","string","false","keep","\-","State tracking mechanism to use. One of: 'keep', 'sloppy', 'modulate', 'synproxy' or 'none'"
     "state_policy","string","false","''","\-","State tracking mechanism to use. One of: '', 'if-bound', 'floating'"
     "state_timeout","int","false","\-","\-","State Timeout in seconds (TCP only)"
@@ -187,6 +188,7 @@ Basic
             # disable_replyto: false
             # log: true
             # allow_opts: false
+            # no_pfsync: false
             # state_type: keep
             # state_policy: None
             # state_timeout: None
