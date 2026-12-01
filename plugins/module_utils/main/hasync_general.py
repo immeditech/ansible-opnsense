@@ -44,3 +44,15 @@ class General(GeneralModule):
             self.FIELDS_CHANGE = self.FIELDS_CHANGE + ['password']
 
         self._base_check()
+
+    def build_request(self) -> dict:
+        # The generic builder sends every field of FIELDS_ALL. Without a
+        # password supplied that is `password: ''`, and since OPNsense stores
+        # it as a plain TextField the empty value wipes the saved sync
+        # password - the XMLRPC sync then fails with "Authentication failed".
+        # A field missing from the request is left untouched by the API, so
+        # only send it when the caller really wants to write one.
+        if self.p['update_password'] == 'always' and self.p['password']:
+            return self._base_build_request()
+
+        return self._base_build_request(ignore_fields=['password'])
