@@ -57,6 +57,11 @@ def test_build_updatefreq():
     assert build_updatefreq(2) == 2
     assert build_updatefreq(1.9) == 1.9
     assert build_updatefreq('1.9') == 1.9
+    assert build_updatefreq(0.1) == 0.1
+    assert build_updatefreq(0.0034722) == 0.00347
+    assert build_updatefreq('0.00347') == 0.00347
+    assert build_updatefreq(0.0416667) == 0.04167
+    assert isinstance(build_updatefreq(2.0), int)
     assert build_updatefreq('') == ''
     assert build_updatefreq(None) is None
 

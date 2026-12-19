@@ -95,6 +95,7 @@ def filter_builtin_alias(aliases: list) -> list:
 
 
 DEFAULT_UPDATEFREQ_DAYS_URLTABLE = 7  # see: https://github.com/O-X-L/ansible-opnsense/pull/270
+UPDATEFREQ_DAYS_DECIMALS = 5
 
 
 def build_updatefreq(updatefreq: (int, float, str), default: bool = False) -> (int, float):
@@ -104,9 +105,11 @@ def build_updatefreq(updatefreq: (int, float, str), default: bool = False) -> (i
 
         return updatefreq
 
-    updatefreq = float(updatefreq)
-    dec = 1
-    if str(updatefreq).endswith('.0'):
-        dec = None
+    # OPNsense stores the value in days and converts it to seconds
+    # (updatefreq * 86400). Five decimals resolve to about one second, so
+    # intervals of a few minutes are possible (5 min = 0.00347).
+    updatefreq = round(float(updatefreq), UPDATEFREQ_DAYS_DECIMALS)
+    if updatefreq.is_integer():
+        return int(updatefreq)
 
-    return round(updatefreq, dec)
+    return updatefreq
